@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#152d36">
+  <meta name="description" content="Mini Kids Planet — boutique enfant et gestion multi-boutiques, démonstration interactive.">
+  <title>Mini Kids Planet — Boutique & pilotage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=allocation-flow-v1">
+</head>
+<body>
+  <div id="login" class="entry-screen">
+    <div class="entry-art">
+      <div class="entry-brand"><span class="brand-mark">✦</span><span><b>Mini Kids Planet</b><small>Grandir avec style</small></span></div>
+      <div class="entry-copy"><span class="eyebrow light">L’UNIVERS DES PETITS</span><h1>Les belles aventures<br>commencent ici.</h1><p>Mode, jeux et essentiels choisis avec soin pour les enfants.</p><button class="button button-light" id="shopBtn">Découvrir la boutique <span>→</span></button></div>
+      <div class="entry-note">Une seule planète, des milliers de petits bonheurs.</div>
+    </div>
+    <div class="entry-login">
+      <div class="entry-login-inner">
+        <span class="eyebrow">ESPACE PROFESSIONNEL</span>
+        <h2>Ravi de vous revoir</h2><p class="muted">Connectez-vous à votre espace de démonstration.</p>
+        <label for="account">Votre espace</label>
+        <select id="account"><option value="admin">Administration centrale</option><option value="v1">Boutique — Vendeur 1</option><option value="v2">Boutique — Vendeur 2</option></select>
+        <label for="password">Mot de passe démo</label>
+        <input id="password" type="text" autocomplete="off" placeholder="Code de démonstration">
+        <button class="button button-primary full" id="loginBtn">Ouvrir mon espace <span>→</span></button>
+        <p id="loginError" class="error" role="alert"></p>
+        <details class="demo-access"><summary>Accès de démonstration</summary><div>Admin <code>ADMIN2026</code> · Vendeur 1 <code>V1-2026</code> · Vendeur 2 <code>V2-2026</code></div></details>
+        <p class="prototype-note">Prototype interactif · Les données sont enregistrées dans ce navigateur.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="app" class="shell hidden">
+    <aside class="sidebar">
+      <a class="brand side-brand" href="#" id="brandHome"><span class="brand-mark">✦</span><span><b>Mini Kids<br>Planet</b><small id="roleLabel">Administration centrale</small></span></a>
+      <div class="nav-caption" id="navCaption">PILOTAGE</div>
+      <nav id="nav" aria-label="Navigation principale"></nav>
+      <div class="sidebar-bottom"><div class="demo-chip"><span></span> MODE DÉMO · NAVIGATEUR</div><button id="logoutBtn" class="logout"><span>↪</span> Quitter l’espace</button></div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">✦</span><b>Mini Kids Planet</b></div>
+        <div class="crumb"><span id="crumbArea">CENTRE</span><span class="crumb-slash">/</span><span id="crumbPage">Tableau de bord</span></div>
+        <div class="top-actions"><button id="topCart" class="icon-button hidden" aria-label="Voir le panier">♧<span id="cartCount">0</span></button><button id="resetBtn" class="text-button" title="Réinitialiser les données de démonstration">Réinitialiser</button><div class="user-pill"><span class="avatar" id="userAvatar">M</span><span><b id="userName">Admin</b><small id="userRole">Mini Kids Planet</small></span><span class="chevron">⌄</span></div></div>
+      </header>
+      <section id="content" class="content"></section>
+      <footer>Mini Kids Planet <span>·</span> Prototype fonctionnel de démonstration <span>·</span> Données locales à ce navigateur</footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="modal" class="modal"><div id="modalContent"></div></dialog>
+  <script src="app.js?v=allocation-flow-v1"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# Mini Kids Planet — démarrage
+
+Ouvrez `README.md` pour lancer et parcourir le prototype interactif.
+
+Le dossier `Mini-Kids-Planet_Processus-Metier` décrit le fonctionnement métier cible, les rôles, les flux de stock, les ventes, les règles de calcul, la sécurité et les phases de réalisation.
+
+Les écrans actuels forment une démonstration front-end. Les données sont locales au navigateur et ne remplacent pas une base partagée ni une authentification serveur pour les opérations réelles.

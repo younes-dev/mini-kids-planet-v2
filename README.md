@@ -35,4 +35,3 @@ Le lot `ARR-2026-012` montre 248 unités attendues, 245 physiquement reçues, 24
 Cette version est un prototype front-end. Les comptes et les modifications existent dans le navigateur courant et ne se synchronisent pas entre utilisateurs. Le mot de passe de démonstration n’est pas une protection de production. GitHub Pages ne fournit pas de base de données ou d’authentification serveur.
 
 Avant d’y confier des données clients ou d’ouvrir un vrai accès vendeur, relier l’interface à une API et une base partagées, mettre en place une authentification sécurisée, les permissions côté serveur, les paiements et les règles de livraison. Ne pas utiliser les comptes de démonstration pour protéger des données réelles.
-

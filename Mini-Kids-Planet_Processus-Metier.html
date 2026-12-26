@@ -1,0 +1,339 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mini Kids Planet — Processus métier</title><style>
+body{font:16px/1.65 system-ui,Arial,sans-serif;color:#243044;max-width:980px;margin:40px auto;padding:0 22px}h1,h2,h3{color:#173b68}h1{font-size:2.2rem}h2{border-bottom:1px solid #dce4ee;padding-bottom:8px;margin-top:2em}table{border-collapse:collapse;width:100%;margin:16px 0}td,th{border:1px solid #d6deea;padding:9px;text-align:left}th{background:#edf3fa}code{background:#f2f4f7;padding:2px 5px;border-radius:4px}.note{background:#fff7e6;padding:14px;border-left:4px solid #e0a02b}li{margin:5px 0}</style></head><body><h1 id="mini-kids-planet">MINI KIDS PLANET</h1>
+<h2 id="dossier-fonctionnel-et-processus-métier">Dossier fonctionnel et
+processus métier</h2>
+<p><strong>Version :</strong> 1.0 — <strong>Date :</strong> 25 décembre
+2026<br />
+<strong>Objet :</strong> expliquer le fonctionnement cible de la
+plateforme de gestion multi-boutiques.</p>
+<hr />
+<h2 id="présentation-générale">1. Présentation générale</h2>
+<p>Mini Kids Planet est une plateforme destinée à piloter une activité
+de vente de vêtements et d’articles pour enfants à travers un stock
+central et plusieurs boutiques vendeuses. Elle doit être accessible
+depuis un navigateur sur ordinateur, tablette et téléphone.</p>
+<p>La plateforme repose sur deux espaces : - <strong>Administration
+centrale</strong> : gère le catalogue, les arrivages, le stock central,
+les vendeurs, les allocations, les ventes consolidées et les rapports. -
+<strong>Espace vendeur</strong> : permet à chaque vendeur de consulter
+son stock attribué, enregistrer ses ventes physiques ou en ligne et
+suivre son activité.</p>
+<p>L’objectif est d’avoir une source de vérité commune : les quantités
+reçues, transférées, vendues et disponibles doivent être traçables.</p>
+<h2 id="acteurs-et-responsabilités">2. Acteurs et responsabilités</h2>
+<h3 id="administrateur-central">Administrateur central</h3>
+<ul>
+<li>Crée et désactive les comptes vendeurs.</li>
+<li>Crée les boutiques et attribue un responsable.</li>
+<li>Crée les produits et leurs variantes (taille, couleur,
+référence).</li>
+<li>Enregistre les arrivages fournisseurs.</li>
+<li>Contrôle le stock central.</li>
+<li>Transfère des quantités vers une boutique.</li>
+<li>Consulte toutes les ventes et tous les mouvements.</li>
+<li>Analyse les rapports consolidés.</li>
+</ul>
+<h3 id="vendeur">Vendeur</h3>
+<ul>
+<li>Accède uniquement à sa boutique et à ses données autorisées.</li>
+<li>Consulte les produits qui lui ont été attribués.</li>
+<li>Consulte les quantités reçues, vendues et restantes.</li>
+<li>Enregistre une vente en boutique ou une vente en ligne.</li>
+<li>Consulte l’historique et ses rapports journaliers ou mensuels.</li>
+</ul>
+<h2 id="processus-métier-de-bout-en-bout">3. Processus métier de bout en
+bout</h2>
+<h3 id="processus-a-référencement-dun-produit">Processus A —
+Référencement d’un produit</h3>
+<ol type="1">
+<li>L’administrateur ouvre le catalogue.</li>
+<li>Il crée la fiche produit : nom, référence/SKU, catégorie,
+description, prix de vente et statut.</li>
+<li>Il ajoute les variantes pertinentes : taille et couleur.</li>
+<li>Chaque combinaison vendable doit être identifiable sans ambiguïté
+(par exemple : T-shirt modèle A, taille 4 ans, couleur bleu).</li>
+<li>Le produit devient disponible pour les arrivages et les
+allocations.</li>
+</ol>
+<p><strong>Contrôle attendu :</strong> empêcher les doublons de SKU et
+imposer les informations obligatoires.</p>
+<h3 id="processus-b-réception-dun-arrivage">Processus B — Réception d’un
+arrivage</h3>
+<ol type="1">
+<li>L’administrateur enregistre la réception.</li>
+<li>Il renseigne le fournisseur, la date, la référence du document
+fournisseur et les articles reçus.</li>
+<li>Il saisit les quantités par produit et variante.</li>
+<li>Le système crée un mouvement de stock de type « Réception ».</li>
+<li>Le stock central augmente des quantités réellement
+réceptionnées.</li>
+</ol>
+<p><strong>Contrôles attendus :</strong> quantité strictement positive,
+produit/variante existant, traçabilité de l’utilisateur et de la date.
+Une correction doit créer un mouvement d’ajustement justifié plutôt que
+modifier silencieusement l’historique.</p>
+<h3 id="processus-c-création-dune-boutique-et-dun-vendeur">Processus C —
+Création d’une boutique et d’un vendeur</h3>
+<ol type="1">
+<li>L’administrateur crée la boutique avec un nom et un statut.</li>
+<li>Il crée ou rattache un compte utilisateur vendeur.</li>
+<li>Il attribue le rôle « Vendeur » et associe le compte à une seule
+boutique, sauf règle métier contraire.</li>
+<li>Le vendeur reçoit une procédure d’activation sécurisée.</li>
+<li>À la connexion, il ne voit que les informations de sa boutique.</li>
+</ol>
+<p><strong>Contrôle attendu :</strong> un vendeur ne doit jamais pouvoir
+consulter ou modifier les données d’une autre boutique en changeant
+simplement un identifiant ou une URL.</p>
+<h3
+id="processus-d-allocation-du-stock-central-vers-une-boutique">Processus
+D — Allocation du stock central vers une boutique</h3>
+<ol type="1">
+<li>L’administrateur choisit la boutique destinataire.</li>
+<li>Il sélectionne les produits et variantes.</li>
+<li>Il saisit les quantités à transférer.</li>
+<li>Le système vérifie que le stock central disponible est
+suffisant.</li>
+<li>Il confirme le transfert.</li>
+<li>Le stock central diminue et le stock attribué à la boutique
+augmente.</li>
+<li>Un mouvement « Transfert sortant » et un mouvement « Transfert
+entrant » liés sont conservés.</li>
+</ol>
+<p><strong>Règle essentielle :</strong> une allocation ne doit pas créer
+de stock. Elle déplace une quantité du stock central vers le stock de la
+boutique. Le total physique global reste inchangé.</p>
+<h3 id="processus-e-enregistrement-dune-vente">Processus E —
+Enregistrement d’une vente</h3>
+<ol type="1">
+<li>Le vendeur choisit le produit et la variante vendue.</li>
+<li>Il indique la quantité, le prix réellement appliqué, la date/heure
+et le canal : physique ou en ligne.</li>
+<li>Il peut renseigner une référence de commande ou un commentaire.</li>
+<li>Le système vérifie que la quantité disponible dans sa boutique est
+suffisante.</li>
+<li>Il enregistre la vente et son détail.</li>
+<li>Le stock de la boutique diminue immédiatement.</li>
+<li>La vente apparaît dans l’historique du vendeur et dans la vue
+consolidée de l’administrateur.</li>
+</ol>
+<p><strong>Règles essentielles :</strong> - Interdire une vente
+supérieure au stock disponible. - Une vente annulée ou retournée doit
+générer un mouvement inverse traçable. - Conserver le prix réellement
+vendu afin de préserver l’historique même si le prix catalogue change
+plus tard. - Enregistrer le canal de vente et l’utilisateur ayant
+effectué l’opération.</p>
+<h3 id="processus-f-consultation-et-pilotage">Processus F — Consultation
+et pilotage</h3>
+<p>L’administrateur consulte : - stock central disponible ; - stock par
+boutique ; - quantités reçues, transférées, vendues et retournées ; -
+chiffre d’affaires par période, boutique, produit et canal ; -
+historique des mouvements.</p>
+<p>Le vendeur consulte uniquement ses indicateurs : - stock attribué ; -
+quantité vendue ; - stock restant ; - chiffre d’affaires ; - ventes
+physiques et en ligne ; - historique journalier et mensuel.</p>
+<p>Les rapports doivent pouvoir être filtrés par période et exportés
+(CSV/Excel) dans la version cible.</p>
+<h2 id="règles-de-calcul-du-stock">4. Règles de calcul du stock</h2>
+<p>Pour chaque produit et variante :</p>
+<p><strong>Stock central disponible</strong> = réceptions + retours vers
+le central + ajustements positifs − transferts sortants − ajustements
+négatifs.</p>
+<p><strong>Stock boutique disponible</strong> = transferts entrants +
+retours clients remis en stock + ajustements positifs − ventes −
+transferts retour − ajustements négatifs.</p>
+<p><strong>Stock global</strong> = stock central disponible + somme des
+stocks boutiques disponibles.</p>
+<p>Une allocation est un transfert interne : elle ne modifie pas le
+stock global. Les ventes diminuent le stock global. Les quantités
+réservées pour des commandes en ligne devront être distinguées du stock
+disponible si une fonctionnalité de panier/commande est ajoutée.</p>
+<h2 id="données-principales-à-gérer">5. Données principales à gérer</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Entité</th>
+<th>Informations principales</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Utilisateur</td>
+<td>Identifiant, nom, email, rôle, statut</td>
+</tr>
+<tr class="even">
+<td>Boutique</td>
+<td>Nom, responsable, statut</td>
+</tr>
+<tr class="odd">
+<td>Produit</td>
+<td>SKU, nom, catégorie, description, prix catalogue, statut</td>
+</tr>
+<tr class="even">
+<td>Variante</td>
+<td>Produit, taille, couleur, SKU variante</td>
+</tr>
+<tr class="odd">
+<td>Fournisseur</td>
+<td>Nom, coordonnées, référence</td>
+</tr>
+<tr class="even">
+<td>Arrivage</td>
+<td>Fournisseur, date, référence, lignes reçues</td>
+</tr>
+<tr class="odd">
+<td>Ligne d’arrivage</td>
+<td>Variante, quantité, coût éventuel</td>
+</tr>
+<tr class="even">
+<td>Transfert</td>
+<td>Boutique source/destination, date, statut, auteur</td>
+</tr>
+<tr class="odd">
+<td>Ligne de transfert</td>
+<td>Variante, quantité</td>
+</tr>
+<tr class="even">
+<td>Vente</td>
+<td>Boutique, date, canal, référence commande, vendeur</td>
+</tr>
+<tr class="odd">
+<td>Ligne de vente</td>
+<td>Variante, quantité, prix unitaire, remise éventuelle</td>
+</tr>
+<tr class="even">
+<td>Mouvement de stock</td>
+<td>Type, origine, destination, quantité, date, auteur, motif</td>
+</tr>
+</tbody>
+</table>
+<p>Les mouvements de stock constituent le journal d’audit. Les quantités
+affichées doivent pouvoir être recalculées à partir de ces
+mouvements.</p>
+<h2 id="écrans-fonctionnels-prévus">6. Écrans fonctionnels prévus</h2>
+<h3 id="administration">Administration</h3>
+<ol type="1">
+<li>Connexion.</li>
+<li>Tableau de bord général.</li>
+<li>Catalogue produits et variantes.</li>
+<li>Enregistrement des arrivages.</li>
+<li>Stock central.</li>
+<li>Gestion des boutiques et comptes vendeurs.</li>
+<li>Allocation/transfert de stock.</li>
+<li>Historique global des ventes.</li>
+<li>Historique des mouvements de stock.</li>
+<li>Rapports et exports.</li>
+</ol>
+<h3 id="espace-vendeur">Espace vendeur</h3>
+<ol type="1">
+<li>Connexion.</li>
+<li>Tableau de bord boutique.</li>
+<li>Catalogue attribué et stock disponible.</li>
+<li>Saisie d’une vente.</li>
+<li>Historique des ventes.</li>
+<li>Rapports journaliers et mensuels.</li>
+</ol>
+<h2 id="sécurité-et-accès">7. Sécurité et accès</h2>
+<p>La version de production doit prévoir : - authentification réelle
+avec mots de passe hachés et politique de réinitialisation ; - contrôle
+d’accès par rôle (administrateur, vendeur) ; - cloisonnement strict des
+données par boutique ; - validation côté serveur de chaque opération ; -
+journalisation des actions sensibles ; - HTTPS, sauvegardes et procédure
+de restauration ; - protection contre les doubles soumissions de vente
+et les mises à jour concurrentes du stock.</p>
+<p>Les identifiants de démonstration éventuellement fournis avec un
+prototype ne sont pas des identifiants de production et ne doivent
+jamais être réutilisés.</p>
+<h2 id="état-du-prototype-fourni">8. État du prototype fourni</h2>
+<p>Le prototype front-end livré séparément sert à illustrer les écrans
+et le parcours. Il utilise le stockage local du navigateur. Il ne
+constitue pas encore une application multi-utilisateur réellement
+partagée.</p>
+<p>Fonctions de démonstration présentes : - simulation de connexion
+administrateur et vendeurs ; - tableaux de bord ; - formulaire
+d’arrivage ; - catalogue et ajout de produit ; - formulaire d’allocation
+; - création de boutique/vendeur à titre de démonstration ; - saisie et
+historique de ventes ; - interface responsive.</p>
+<p><strong>Limites importantes du prototype :</strong> - aucune base de
+données centrale ni synchronisation entre appareils ; - authentification
+et autorisations non sécurisées ; - les ventes ne décrémentent pas
+encore correctement le stock ; - les allocations ne décrémentent pas
+encore le stock central ; - les comptes vendeurs ajoutés ne sont pas
+encore de vrais comptes activables ; - les variantes tailles/couleurs,
+contrôles anti-survente et journal complet ne sont pas finalisés ; - pas
+encore de vitrine e-commerce publique, panier, paiement, livraison ou
+gestion des retours complète.</p>
+<p>Il faut donc considérer ce prototype comme une maquette fonctionnelle
+de démonstration, et non comme un outil prêt pour les opérations
+commerciales réelles.</p>
+<h2 id="plan-de-réalisation-recommandé">9. Plan de réalisation
+recommandé</h2>
+<h3 id="phase-1-socle-fiable">Phase 1 — Socle fiable</h3>
+<ul>
+<li>Choisir la technologie backend et la base de données.</li>
+<li>Mettre en place l’authentification et les rôles.</li>
+<li>Créer le modèle produit/variante/boutique.</li>
+<li>Implémenter le journal des mouvements de stock.</li>
+<li>Ajouter les tests automatisés des calculs et des droits
+d’accès.</li>
+</ul>
+<h3 id="phase-2-opérations-quotidiennes">Phase 2 — Opérations
+quotidiennes</h3>
+<ul>
+<li>Réceptions.</li>
+<li>Transferts centraux vers boutiques.</li>
+<li>Ventes physiques et en ligne enregistrées par les vendeurs.</li>
+<li>Retours, annulations et ajustements.</li>
+<li>Historique et rapports filtrables.</li>
+</ul>
+<h3 id="phase-3-e-commerce-et-exploitation">Phase 3 — E-commerce et
+exploitation</h3>
+<ul>
+<li>Vitrine en ligne, panier et commandes.</li>
+<li>Réservation de stock, paiement et livraison selon les besoins.</li>
+<li>Notifications de seuil de stock.</li>
+<li>Exports, sauvegardes, supervision et audit.</li>
+<li>Tests de charge et recette utilisateur.</li>
+</ul>
+<h2 id="scénario-complet-illustratif">10. Scénario complet
+illustratif</h2>
+<p>Un arrivage de 50 unités d’un modèle est enregistré au stock central.
+L’administrateur transfère 15 unités à la Boutique A et 10 unités à la
+Boutique B. Le stock central restant est de 25 unités. La Boutique A
+vend 3 unités : son stock devient 12. La Boutique B vend 2 unités : son
+stock devient 8. Le stock global restant est alors de 45 unités : 25 au
+central, 12 dans la Boutique A et 8 dans la Boutique B.</p>
+<p>Ce scénario illustre le principe central : chaque réception,
+transfert, vente, retour ou ajustement doit produire un mouvement
+traçable et les quantités ne doivent jamais être modifiées sans
+historique.</p>
+<h2 id="glossaire">11. Glossaire</h2>
+<ul>
+<li><strong>SKU</strong> : référence unique d’un produit ou d’une
+variante.</li>
+<li><strong>Variante</strong> : déclinaison d’un produit, par exemple
+taille et couleur.</li>
+<li><strong>Stock central</strong> : stock conservé par l’administration
+avant transfert.</li>
+<li><strong>Stock boutique</strong> : quantité attribuée à une boutique
+et encore disponible.</li>
+<li><strong>Allocation / transfert</strong> : déplacement de stock d’un
+emplacement vers un autre.</li>
+<li><strong>Canal de vente</strong> : origine de la vente, par exemple
+physique ou en ligne.</li>
+<li><strong>Journal de stock</strong> : historique immuable des
+mouvements affectant les quantités.</li>
+<li><strong>MVP</strong> : première version limitée mais réellement
+exploitable et testée.</li>
+</ul>
+<hr />
+<p><strong>Document de référence fonctionnel — Mini Kids
+Planet</strong><br />
+Les règles détaillées (retours, remises, taxes, commandes en ligne,
+plusieurs entrepôts, devise et facturation) devront être validées avec
+le propriétaire métier avant le développement de production.</p>
+</body></html>
